@@ -1,0 +1,33 @@
+# .agents/
+
+Agent-agnostic configuration following the [Agent Skills](https://agentskills.io)
+open standard and [AGENTS.md](https://agents.md) conventions.
+
+## Layout
+
+- `skills/` — Shared skills (committed). Each is a directory with `SKILL.md`.
+- `skills-local/` — Private skills (gitignored).
+- `mcp/servers.json` — Canonical MCP server config.
+- `scripts/` — Sync and validation scripts.
+
+## Adding a skill
+
+1. Create `.agents/skills/<name>/SKILL.md` with `name` + `description` frontmatter
+2. Run `.agents/scripts/link-skills.sh`
+3. Commit the skill directory and the new symlink
+
+## Installing third-party skills
+
+    npx skills add <repo>@<skill> -y
+
+## Adding an MCP server
+
+1. Edit `.agents/mcp/servers.json`
+2. Run `.agents/scripts/sync-mcp.sh`
+3. Commit all generated files
+
+## Rules
+
+- Edit skills in `.agents/skills/`, never in `.claude/skills/` or `.cursor/skills/`
+- Edit MCP in `.agents/mcp/servers.json`, never in `.mcp.json` or `.cursor/mcp.json`
+- Pre-commit hooks enforce sync automatically

@@ -1,0 +1,10 @@
+# Agent skills (machine-local)
+.agents/skills-local/*
+!.agents/skills-local/.gitkeep
+
+# Agent settings (machine-local)
+.claude/settings.local.json
+.claude/worktrees/
+
+# macOS
+.DS_Store

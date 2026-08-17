@@ -1,0 +1,15 @@
+repos:
+  - repo: local
+    hooks:
+      - id: link-agent-skills
+        name: "Sync .agents/skills symlinks"
+        entry: .agents/scripts/link-skills.sh
+        language: script
+        pass_filenames: false
+        files: ^\.agents/skills/|^\.claude/skills/|^\.cursor/skills/
+      - id: check-agent-mcp
+        name: "Verify MCP configs are current"
+        entry: .agents/scripts/sync-mcp.sh check
+        language: script
+        pass_filenames: false
+        files: ^\.agents/mcp/
