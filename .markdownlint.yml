@@ -1,0 +1,10 @@
+---
+default: true
+# Line length: prose wraps where it reads best.
+MD013: false
+# Files need not open with a top-level heading.
+MD041: false
+MD004:
+  style: dash
+MD010:
+  code_blocks: false

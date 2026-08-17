@@ -6,7 +6,7 @@ formats.
 
 ## Structure
 
-```
+```text
 .agents/          Canonical agent config (skills, MCP, sync scripts)
 .claude/          Claude Code: skill symlinks + settings.json
 .cursor/          Cursor: skill symlinks + rules/ + mcp.json
@@ -17,8 +17,9 @@ docs/decisions/   ADRs — copy 000-template.md for a new one
 ## Setup
 
 ```bash
-.agents/scripts/link-skills.sh   # symlink skills into agent dirs
-.agents/scripts/sync-mcp.sh      # regenerate MCP configs
+make link    # symlink skills into agent dirs
+make sync    # regenerate MCP configs
+make check   # what CI runs: skills, MCP freshness, pre-commit hooks
 ```
 
 ## Conventions
