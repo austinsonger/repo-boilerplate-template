@@ -7,6 +7,18 @@ on:
     branches: [main]
   pull_request:
 
+# Least privilege: nothing here writes to the repo.
+permissions:
+  contents: read
+
+# -Eueo pipefail so a failing command inside a multi-line run step fails the step.
+defaults:
+  run:
+    shell: bash -Eueo pipefail {0}
+
+env:
+  PRE_COMMIT_CACHE_DIR: ~/.cache/pre-commit
+
 jobs:
   verify:
     runs-on: ubuntu-latest
@@ -21,7 +33,20 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - id: setup-python
+        uses: actions/setup-python@v5
         with:
           python-version: "3.x"
-      - run: pipx run pre-commit run --all-files --show-diff-on-failure
+      # Hook environments are expensive to build; gitleaks alone compiles from Go.
+      - uses: actions/cache@v4
+        env:
+          BASE_CACHE_KEY: pre-commit-${{ runner.os }}-py${{ steps.setup-python.outputs.python-version }}-
+        with:
+          key: ${{ env.BASE_CACHE_KEY }}${{ hashFiles('.pre-commit-config.yaml') }}
+          path: ${{ env.PRE_COMMIT_CACHE_DIR }}
+          restore-keys: ${{ env.BASE_CACHE_KEY }}
+      - run: pip install --upgrade pre-commit
+      - name: Set up pre-commit hook environments
+        run: pre-commit install-hooks
+      - name: Run pre-commit on all files
+        run: pre-commit run --all-files --show-diff-on-failure
