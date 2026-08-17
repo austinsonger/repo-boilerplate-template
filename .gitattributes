@@ -1,0 +1,33 @@
+# Normalize line endings; keep binaries and generated files out of diffs.
+* text=auto
+
+*.sh text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+Makefile text eol=lf
+
+# Secrets: binary means git reports "binary file changed" instead of printing the key.
+*.pem binary
+*.key binary
+*.p12 binary
+*.pfx binary
+
+# Collapse lock files in PR diffs.
+package-lock.json linguist-generated
+pnpm-lock.yaml linguist-generated
+yarn.lock linguist-generated
+poetry.lock linguist-generated
+uv.lock linguist-generated
+Cargo.lock linguist-generated
+go.sum linguist-generated
+
+*.png binary
+*.jpg binary
+*.gif binary
+*.ico binary
+*.webp binary
+*.woff2 binary
+*.pdf binary
+*.zip binary

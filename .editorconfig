@@ -1,0 +1,24 @@
+# https://editorconfig.org — keeps diffs free of whitespace noise.
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+indent_style = space
+indent_size = 2
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+# Trailing spaces are a hard line break in Markdown.
+[*.md]
+trim_trailing_whitespace = false
+
+[*.{py,rs}]
+indent_size = 4
+
+# Make requires tabs in recipes; gofmt uses tabs.
+[Makefile]
+indent_style = tab
+
+[*.go]
+indent_style = tab

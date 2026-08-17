@@ -11,6 +11,7 @@ formats.
 .claude/          Claude Code: skill symlinks + settings.json
 .cursor/          Cursor: skill symlinks + rules/ + mcp.json
 .codex/           Codex: config.toml
+docs/decisions/   ADRs — copy 000-template.md for a new one
 ```
 
 ## Setup

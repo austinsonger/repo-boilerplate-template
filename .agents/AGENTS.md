@@ -3,6 +3,9 @@
 Agent-agnostic configuration following the [Agent Skills](https://agentskills.io)
 open standard and [AGENTS.md](https://agents.md) conventions.
 
+Source spec: [agent-agnostic repository guide](https://gist.github.com/davidgibsonp/337be9b80b3f03eccd188235c287bb05).
+Rationale: [`docs/decisions/001-agent-agnostic-layout.md`](../docs/decisions/001-agent-agnostic-layout.md).
+
 ## Layout
 
 - `skills/` — Shared skills (committed). Each is a directory with `SKILL.md`.
