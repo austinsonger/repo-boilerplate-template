@@ -1,0 +1,33 @@
+name: Agent Task
+description: Task an AI agent can complete autonomously
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: What needs to be done
+    validations:
+      required: true
+
+  - type: textarea
+    id: files
+    attributes:
+      label: Files to read first
+      description: What the agent must read before starting, so it does not invent an approach.
+      placeholder: |
+        - AGENTS.md
+        - .agents/AGENTS.md
+
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      value: |
+        - [ ]
+    validations:
+      required: true
+
+  - type: textarea
+    id: verification
+    attributes:
+      label: Verification
+      description: The command to run and the output that proves it works.

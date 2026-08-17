@@ -8,3 +8,12 @@
 
 # macOS
 .DS_Store
+
+# Secrets — .gitattributes also marks these binary so git never prints one
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
