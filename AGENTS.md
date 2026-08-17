@@ -12,6 +12,7 @@ formats.
 .cursor/          Cursor: skill symlinks + rules/ + mcp.json
 .codex/           Codex: config.toml
 docs/decisions/   ADRs — copy 000-template.md for a new one
+plans/            One plan file per unit of work, written before the work
 ```
 
 ## Setup

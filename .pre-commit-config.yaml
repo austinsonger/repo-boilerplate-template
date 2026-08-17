@@ -56,6 +56,8 @@ repos:
     rev: 3.4.0
     hooks:
       - id: editorconfig-checker
+        # Markdown is markdownlint's; its list continuations are 3-space by design.
+        exclude: \.md$
 
   - repo: local
     hooks:

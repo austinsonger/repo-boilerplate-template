@@ -23,6 +23,9 @@ Rationale: [`docs/decisions/001-agent-agnostic-layout.md`](../docs/decisions/001
 
     npx skills add <repo>@<skill> -y
 
+Commit the resulting `skills-lock.json` with the skill — it pins the upstream
+source and content hash, so a vendored skill changing under you is visible in a diff.
+
 ## Adding an MCP server
 
 1. Edit `.agents/mcp/servers.json`
