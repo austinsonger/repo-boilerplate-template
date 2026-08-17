@@ -16,3 +16,12 @@ jobs:
       - run: .agents/scripts/sync-mcp.sh check
       - name: Fail if symlinks are out of date
         run: git status --porcelain --untracked-files=all | tee /dev/stderr | (! read -r)
+
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - run: pipx run pre-commit run --all-files --show-diff-on-failure
