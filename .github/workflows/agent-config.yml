@@ -23,7 +23,7 @@ jobs:
   verify:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: .agents/scripts/link-skills.sh
       - run: .agents/scripts/sync-mcp.sh check
       - name: Fail if symlinks are out of date
@@ -32,7 +32,7 @@ jobs:
   lint:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - id: setup-python
         uses: actions/setup-python@v5
         with:
