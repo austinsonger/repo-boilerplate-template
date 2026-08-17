@@ -1,0 +1,29 @@
+name: sync-labels
+
+# Labels are declared in .github/labels.yml and pushed to GitHub from here.
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/labels.yml
+      - .github/workflows/sync-labels.yml
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  labeler:
+    runs-on: ubuntu-latest
+    permissions:
+      # Creating and updating labels is an issues write.
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: crazy-max/ghaction-github-labeler@v5
+        with:
+          yaml-file: .github/labels.yml
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          # Labels removed from the YAML are not deleted from the repo.
+          skip-delete: true

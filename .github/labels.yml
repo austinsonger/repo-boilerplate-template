@@ -1,0 +1,32 @@
+# Label definitions, synced to GitHub by .github/workflows/sync-labels.yml.
+# Edit here, never in the GitHub UI, or the next sync reverts you.
+
+- name: "owner:agent"
+  color: "5319e7"
+  description: "Work an AI agent can complete autonomously"
+- name: "owner:human"
+  color: "1d76db"
+  description: "Work that needs a human decision or credentials"
+
+- name: "priority:high"
+  color: "b60205"
+  description: "Do this next"
+- name: "priority:medium"
+  color: "fbca04"
+  description: "Do this soon"
+- name: "priority:low"
+  color: "c2e0c6"
+  description: "Nice to have"
+
+- name: "agent-config"
+  color: "0e8a16"
+  description: "Touches .agents/ or a generated agent directory"
+- name: "documentation"
+  color: "006b75"
+  description: "Markdown, ADRs, or plans"
+- name: "github-actions"
+  color: "000000"
+  description: "Workflow changes"
+- name: "dependencies"
+  color: "0366d6"
+  description: "Pinned hook or action versions"

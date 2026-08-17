@@ -1,6 +1,18 @@
 name: Agent Task
 description: Task an AI agent can complete autonomously
+labels: ["owner:agent"]
 body:
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priority
+      options:
+        - "priority:high"
+        - "priority:medium"
+        - "priority:low"
+    validations:
+      required: true
+
   - type: textarea
     id: description
     attributes:

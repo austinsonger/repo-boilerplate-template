@@ -1,0 +1,10 @@
+# Agent instruction surfaces are a prompt-injection target: a change here can
+# redirect every agent that reads this repo. Require owner review on them.
+#
+# CODEOWNERS only blocks a merge if branch protection requires owner review.
+
+AGENTS.md              @austinsonger
+CLAUDE.md              @austinsonger
+/.agents/              @austinsonger
+/.github/workflows/    @austinsonger
+/.pre-commit-config.yaml @austinsonger

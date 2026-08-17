@@ -1,0 +1,31 @@
+# Path-based PR labels applied by .github/workflows/label-prs.yml.
+# Every label used here must exist in .github/labels.yml.
+
+agent-config:
+  - changed-files:
+      - any-glob-to-any-file:
+          - .agents/**
+          - .claude/**
+          - .codex/**
+          - .cursor/**
+          - .mcp.json
+          - AGENTS.md
+          - CLAUDE.md
+
+documentation:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "**/*.md"
+          - docs/**
+          - plans/**
+
+github-actions:
+  - changed-files:
+      - any-glob-to-any-file:
+          - .github/workflows/**
+
+dependencies:
+  - changed-files:
+      - any-glob-to-any-file:
+          - .github/dependabot.yml
+          - .pre-commit-config.yaml

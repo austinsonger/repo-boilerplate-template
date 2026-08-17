@@ -1,0 +1,49 @@
+name: claude-code-review
+
+# Reviews every human-opened pull request.
+# Requires a CLAUDE_CODE_OAUTH_TOKEN repository secret (`claude setup-token`).
+on:
+  pull_request:
+    types: [opened, synchronize]
+
+permissions: {}
+
+jobs:
+  claude-review:
+    # Bots open mechanical PRs; skip them.
+    if: |
+      github.event.pull_request.user.login != 'dependabot[bot]' &&
+      github.event.pull_request.user.login != 'renovate[bot]'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: read
+      pull-requests: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+      - uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          prompt: |
+            REPO: ${{ github.repository }}
+            PR NUMBER: ${{ github.event.pull_request.number }}
+
+            Review this pull request. Read AGENTS.md and .agents/AGENTS.md first —
+            they define the conventions this repo is built on. Weigh in on:
+
+            - Correctness and edge cases in the shell and Python sync scripts
+            - Agent config edited in `.agents/`, never in a generated or symlinked copy
+            - Generated files (.mcp.json, .cursor/mcp.json, .codex/config.toml)
+              regenerated when .agents/mcp/servers.json changed
+            - Skills that are `<name>/SKILL.md` directories with name + description
+              frontmatter, since a flat file is silently ignored
+            - Security: workflow permissions, secret handling, prompt-injection surface
+
+            Be specific and skip praise. If the diff is fine, say so briefly.
+
+            Use `gh pr comment` with your Bash tool to leave the review.
+          claude_args: '--allowed-tools "Bash(gh *),Read,Grep,Glob"'
